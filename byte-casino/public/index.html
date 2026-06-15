@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Byte Casino</title>
+    <!-- craps felt typography (CRAPS_HANDOFF comp): Oswald + Barlow Semi Condensed -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Barlow+Semi+Condensed:ital,wght@0,400;0,500;0,600;1,500;1,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body class="in-lobby">
+    <!-- ===================== LOBBY / TABLE BROWSER ===================== -->
+    <section id="lobby" aria-label="Byte Casino lobby">
+      <header id="lobby-top">
+        <div class="rules-strip">
+          <span class="brand">BYTE&nbsp;CASINO</span>
+          <span class="dot">·</span>
+          <span class="lobby-sub">The felt's always open — who's at the table?</span>
+        </div>
+        <div class="top-right">
+          <button class="rewards-open" type="button" title="Free money — spins, sudoku & the Greedy Byte"><span class="rw-emoji ui-icon" data-icon="icon-freemoney"></span>FREE&nbsp;MONEY<span class="rw-dot" hidden></span><span class="loan-badge" hidden></span></button>
+          <button class="menu-open" type="button" title="Game menu (M)">☰&nbsp;Menu</button>
+          <div class="bankroll" id="lobby-bankroll" aria-live="polite">
+            <span class="chip-ico" aria-hidden="true">◉</span>
+            <span id="lobby-chips">—</span>
+            <span class="cyc">BYTECOINS</span>
+          </div>
+        </div>
+      </header>
+
+      <div id="lobby-body">
+        <div class="lobby-inner">
+          <!-- HERO: Create-a-Table is the focal point -->
+          <section class="lobby-hero">
+            <h1 class="hero-title">Pull up a seat</h1>
+            <p class="hero-sub">Start a table, deal your friends in, and play for Bytecoins. The felt's always open.</p>
+            <button id="new-table-btn" class="btn primary hero-cta" type="button">+ Create a Table</button>
+            <div class="hero-tiles" id="hero-tiles" aria-label="Quick-start a game">
+              <button class="hero-tile" data-quick="blackjack" type="button"><span class="gicon" data-game="blackjack"></span><b>Blackjack</b></button>
+              <button class="hero-tile" data-quick="uno" type="button"><span class="gicon" data-game="uno"></span><b>Uno</b></button>
+              <button class="hero-tile" data-quick="craps" type="button"><span class="gicon" data-game="craps"></span><b>Craps</b></button>
+              <button class="hero-tile" data-quick="chess" type="button"><span class="gicon" data-game="chess"></span><b>Chess</b></button>
+              <button class="hero-tile" data-quick="billiards" type="button"><span class="gicon" data-game="billiards"></span><b>Billiards</b></button>
+            </div>
+          </section>
+
+          <h2 id="open-tables-head" class="open-tables-head" hidden>Open tables</h2>
+          <div id="table-list" aria-live="polite"></div>
+          <p id="lobby-status" class="lobby-status">Connecting…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SEATED TABLE ===================== -->
+    <main id="app">
+      <!-- Top chrome -->
+      <header id="topbar">
+        <div class="rules-strip" id="rules-strip" tabindex="0" aria-label="Table rules and house edge">
+          <button id="leave-table-btn" class="link-btn back" type="button" aria-label="Back to lobby">‹ Lobby</button>
+          <span class="brand">BYTE&nbsp;CASINO</span>
+          <span class="dot">·</span>
+          <span id="rules-text">Blackjack</span>
+        </div>
+        <div class="bankroll-wrap">
+          <div class="shoe-chip" id="shoe-chip" title="Provably-fair shoe">🂠 <span id="shoe-decks">6.0</span> decks</div>
+          <div class="bankroll" id="bankroll" aria-live="polite">
+            <span class="chip-ico" aria-hidden="true">◉</span>
+            <span id="chips">—</span>
+            <span class="cyc">BYTECOINS</span>
+          </div>
+          <button class="rewards-open" type="button" title="Free money — spins, sudoku & the Greedy Byte"><span class="rw-emoji ui-icon" data-icon="icon-freemoney"></span>FREE&nbsp;MONEY<span class="rw-dot" hidden></span><span class="loan-badge" hidden></span></button>
+          <button class="menu-open" type="button" title="Game menu (M)">☰&nbsp;Menu</button>
+        </div>
+      </header>
+
+      <!-- The felt -->
+      <div id="felt-wrap">
+        <canvas id="felt" width="1280" height="800" aria-label="Blackjack table"></canvas>
+
+        <!-- avatar dealer window (top-left), cloning the craps dealer look. Fixed
+             (non-draggable) over the felt; reacts to the local player's hand. -->
+        <div id="bj-dealer">
+          <div class="cd-screen"><span class="cd-live"><i></i>LIVE</span><span class="cd-avatar"></span><span class="cd-ph">dealer</span></div>
+          <div class="cd-head"><b>DEALER</b><em>stands on soft 17</em></div>
+          <div class="cd-bubble" id="bj-dealer-line">Place your bets, please.</div>
+        </div>
+
+        <!-- Center status + turn timer -->
+        <div id="status" aria-live="polite">
+          <div class="status-line" id="status-line">Connecting…</div>
+          <div class="timer-ring" id="timer-ring" hidden><svg viewBox="0 0 40 40"><circle class="ring-bg" cx="20" cy="20" r="17"/><circle class="ring-fg" id="ring-fg" cx="20" cy="20" r="17"/></svg><span id="timer-num"></span></div>
+        </div>
+
+        <!-- Results banner -->
+        <div id="results" hidden></div>
+
+        <!-- Tooltip -->
+        <div id="tooltip" role="tooltip" hidden></div>
+      </div>
+
+      <!-- ===== UNO play area (shown when the table's game is uno) ===== -->
+      <section id="uno-wrap">
+        <div id="uno-opponents"></div>
+        <div id="uno-center">
+          <div id="uno-info"></div>
+          <div id="uno-pile">
+            <div id="uno-deck" title="Draw pile"></div>
+            <div id="uno-discard"></div>
+          </div>
+          <button id="uno-draw" class="btn primary" type="button">Draw</button>
+        </div>
+        <div id="uno-status"></div>
+        <div id="uno-hand" aria-label="Your hand"></div>
+        <div id="uno-actions">
+          <!-- no Pass button (feedback #13): a playable draw must be played; an unplayable draw auto-advances -->
+          <button id="uno-uno" class="btn primary" type="button">UNO!</button>
+        </div>
+        <div id="uno-colorpick" class="uno-colorpick" hidden>
+          <span>Pick a colour</span>
+          <button class="cp R" data-color="R" type="button" aria-label="Red"></button>
+          <button class="cp Y" data-color="Y" type="button" aria-label="Yellow"></button>
+          <button class="cp G" data-color="G" type="button" aria-label="Green"></button>
+          <button class="cp B" data-color="B" type="button" aria-label="Blue"></button>
+        </div>
+      </section>
+
+      <!-- ===== CHESS play area (shown when the table's game is chess) =====
+           chess-ui.js builds its own board DOM inside this empty container. -->
+      <section id="chess-wrap"></section>
+
+      <!-- ===== BILLIARDS play area (shown when the table's game is billiards) =====
+           billiards-ui.js builds its own canvas + controls inside this container. -->
+      <section id="billiards-wrap"></section>
+
+      <!-- ===== CRAPS play area (shown when the table's game is craps) ===== -->
+      <section id="craps-wrap">
+        <!-- dealer window: a FLOATING, draggable overlay — it lives OVER the whole game
+             area (not inside the scaled stage), so it can be dragged to the far edges. -->
+        <div id="craps-dealer">
+          <div class="cd-screen"><span class="cd-live"><i></i>LIVE</span><span class="cd-avatar"></span><span class="cd-ph">dealer</span></div>
+          <div class="cd-head"><b>DEALER</b><em>on the stick</em></div>
+          <div class="cd-bubble" id="craps-dealer-line">Place your bets — comin' out!</div>
+        </div>
+        <!-- A fixed-size STAGE scaled to fit the viewport (fitStage) — the Craps Game.dc.html
+             shell: the board is the centerpiece, player pods sit AROUND the betting field,
+             the dice box + roll panel below. -->
+        <div id="craps-stage">
+          <!-- player pods AROUND the betting field (positioned per seat by renderCraps) -->
+          <div id="craps-seats" aria-label="Players at the table"></div>
+          <!-- the little dice roll box (no timer — the shooter rolls on their own time) -->
+          <div id="craps-arena">
+            <div id="craps-phase"></div>
+            <div id="craps-dice" title="Roll the dice"><div class="die" id="die1">·</div><div class="die" id="die2">·</div></div>
+          </div>
+          <!-- the betting felt (CRAPS_HANDOFF comp) -->
+          <div id="craps-felt">
+            <div id="craps-fit">
+          <div id="craps-layout" class="craps-board">
+            <div class="cb-main">
+              <div class="cb-top">
+                <button class="cbet cb-passv" data-bet="pass" type="button"><span class="cb-vlabel">PASS LINE</span><span class="cstake"></span></button>
+                <button class="cbet cb-dpv" data-bet="dontpass" type="button"><span class="cb-vlabel ital">Don't Pass Bar</span><span class="cstake"></span></button>
+                <div class="cb-betcol">
+                  <div class="cb-numrow">
+                    <button class="cbet cb-dcbar" data-bet="dontcome" type="button"><span class="cb-dcl">Don't<br>Come Bar</span><span class="cstake"></span></button>
+                    <button class="cbet cb-num" data-bet="place4" type="button"><span class="cb-n">4</span><span class="cstake"></span></button>
+                    <button class="cbet cb-num" data-bet="place5" type="button"><span class="cb-n">5</span><span class="cstake"></span></button>
+                    <button class="cbet cb-num" data-bet="place6" type="button"><span class="cb-n cb-rot">SIX</span><span class="cstake"></span></button>
+                    <button class="cbet cb-num" data-bet="place8" type="button"><span class="cb-n">8</span><span class="cstake"></span></button>
+                    <button class="cbet cb-num" data-bet="place9" type="button"><span class="cb-n cb-rot">NINE</span><span class="cstake"></span></button>
+                    <button class="cbet cb-num" data-bet="place10" type="button"><span class="cb-n">10</span><span class="cstake"></span></button>
+                  </div>
+                  <button class="cbet cb-come" data-bet="come" type="button"><span class="cb-comeword">COME</span><span class="cstake"></span></button>
+                  <button class="cbet field cb-field" data-bet="field" type="button">
+                    <div class="cb-fieldrow">
+                      <span class="cb-fcirc"><b>2</b><em>Pays Double</em></span>
+                      <span class="cb-fnums">3 · 4 · 9 · 10 · 11</span>
+                      <span class="cb-fcirc"><b>12</b><em>Pays Double</em></span>
+                    </div>
+                    <span class="cb-fieldword">FIELD</span><span class="cstake"></span>
+                  </button>
+                </div>
+              </div>
+              <div class="cb-bottom">
+                <div class="cb-bigcol">
+                  <button class="cbet cb-big cb-big6" data-bet="big6" type="button"><span class="cb-bigword">BIG</span><span class="cb-bignum">6</span><span class="cstake"></span></button>
+                  <button class="cbet cb-big" data-bet="big8" type="button"><span class="cb-bigword">BIG</span><span class="cb-bignum">8</span><span class="cstake"></span></button>
+                </div>
+                <div class="cb-linecol">
+                  <button class="cbet cb-dpbar" data-bet="dontpass" type="button"><span class="ital">Don't Pass Bar</span><span class="cstake"></span></button>
+                  <button class="cbet cb-passbar" data-bet="pass" type="button"><span>PASS LINE</span><span class="cstake"></span></button>
+                </div>
+              </div>
+            </div>
+
+            <button class="cbet cb-ce" data-bet="ce" type="button"><span class="cb-cev">C<i>—</i>E</span><span class="cstake"></span></button>
+
+            <div class="cb-props">
+              <div class="cb-prophead">PROPOSITION BETS</div>
+              <div class="cb-propbody">
+                <button class="cbet cb-seven" data-bet="any7" type="button"><span class="cb-sevenword">Seven</span><small>4 to 1</small><span class="cstake"></span></button>
+                <div class="cb-hardgrid">
+                  <button class="cbet cb-hard" data-bet="hard6" type="button"><span class="cb-dice"><i class="pdie f3"></i><i class="pdie f3"></i></span><small>9 to 1</small><span class="cstake"></span></button>
+                  <button class="cbet cb-hard" data-bet="hard8" type="button"><span class="cb-dice"><i class="pdie f4"></i><i class="pdie f4"></i></span><small>9 to 1</small><span class="cstake"></span></button>
+                  <button class="cbet cb-hard" data-bet="hard4" type="button"><span class="cb-dice"><i class="pdie f2"></i><i class="pdie f2"></i></span><small>7 to 1</small><span class="cstake"></span></button>
+                  <button class="cbet cb-hard" data-bet="hard10" type="button"><span class="cb-dice"><i class="pdie f5"></i><i class="pdie f5"></i></span><small>7 to 1</small><span class="cstake"></span></button>
+                </div>
+                <button class="cbet cb-horn" data-bet="horn" type="button"><span class="cb-hornword">HORN</span><small>2 · 3 · 11 · 12</small><span class="cstake"></span></button>
+                <div class="cb-hardgrid">
+                  <button class="cbet cb-hard" data-bet="three" type="button"><span class="cb-dice"><i class="pdie f1"></i><i class="pdie f2"></i></span><small>15 to 1</small><span class="cstake"></span></button>
+                  <button class="cbet cb-hard" data-bet="eleven" type="button"><span class="cb-dice"><i class="pdie f5"></i><i class="pdie f6"></i></span><small>15 to 1</small><span class="cstake"></span></button>
+                  <button class="cbet cb-hard" data-bet="two" type="button"><span class="cb-dice"><i class="pdie f1"></i><i class="pdie f1"></i></span><small>30 to 1</small><span class="cstake"></span></button>
+                  <button class="cbet cb-hard" data-bet="twelve" type="button"><span class="cb-dice"><i class="pdie f6"></i><i class="pdie f6"></i></span><small>30 to 1</small><span class="cstake"></span></button>
+                </div>
+                <button class="cbet cb-anycraps" data-bet="anycraps" type="button"><span class="cb-acword">Any Craps</span><small>7 to 1</small><span class="cstake"></span></button>
+                <button class="cbet fire cb-fire" data-bet="fire" id="craps-fire" type="button"><b>FIRE BET</b><span class="fire-pips" id="fire-pips"></span><span class="cstake"></span></button>
+              </div>
+            </div>
+          </div>
+          </div>
+          </div>
+          <div id="craps-rollpanel">
+            <div id="craps-shooter-note"></div>
+            <div id="craps-controls">
+              <div class="craps-amount" id="craps-chips">
+                <span class="craps-chiplabel">Chip</span>
+                <button class="camt c5" data-amt="5" type="button">5</button>
+                <button class="camt c25" data-amt="25" type="button">25</button>
+                <button class="camt c100" data-amt="100" type="button">100</button>
+                <button class="camt c500" data-amt="500" type="button">500</button>
+                <button class="camt c1000" data-amt="1000" type="button">1k</button>
+                <button class="camt c5000" data-amt="5000" type="button">5k</button>
+                <button class="camt c25000" data-amt="25000" type="button">25k</button>
+                <button class="camt c100000" data-amt="100000" type="button">100k</button>
+              </div>
+              <button id="craps-betlast" class="btn ghost" type="button" hidden>Bet Last ↻</button>
+              <button id="craps-confirm" class="btn ghost" type="button">Confirm bets ✓</button>
+              <button id="craps-roll" class="btn primary" type="button">ROLL THE DICE</button>
+            </div>
+          </div>
+        </div>
+        <!-- cinematic big-dice roll animation + the dealer's call -->
+        <div id="craps-roll-overlay" hidden>
+          <div class="cro-by" id="cro-by"></div>
+          <div class="cro-dice"><div class="die cro-die" id="cro-d1"></div><div class="die cro-die" id="cro-d2"></div></div>
+          <div class="cro-result" id="cro-result">
+            <div class="cro-total" id="cro-total"></div>
+            <div class="cro-name" id="cro-name"></div>
+            <div class="cro-sub" id="cro-sub"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom control dock (blackjack) -->
+      <footer id="dock">
+        <div class="dock-row" id="bet-row">
+          <div class="chips-tray" id="chips-tray" role="group" aria-label="Bet chips">
+            <button class="chip c5" data-chip="5" type="button">5</button>
+            <button class="chip c25" data-chip="25" type="button">25</button>
+            <button class="chip c100" data-chip="100" type="button">100</button>
+            <button class="chip c500" data-chip="500" type="button">500</button>
+            <button class="chip c1000" data-chip="1000" type="button">1k</button>
+            <button class="chip c5000" data-chip="5000" type="button">5k</button>
+            <button class="chip c25000" data-chip="25000" type="button">25k</button>
+            <button class="chip c100000" data-chip="100000" type="button">100k</button>
+          </div>
+          <div class="bet-custom">
+            <input id="bet-input" type="number" min="1" step="1" inputmode="numeric" placeholder="any amount" aria-label="Custom bet amount" />
+            <button id="set-bet" class="btn ghost" type="button">Set</button>
+            <button id="allin-btn" class="btn ghost" type="button" title="Bet everything">All&nbsp;in</button>
+          </div>
+          <div class="bet-readout">Bet <strong id="bet-amount">0</strong></div>
+          <div class="bet-actions">
+            <button id="clear-btn" class="btn ghost" type="button">Clear</button>
+            <button id="deal-btn" class="btn primary" type="button">Deal ⏎</button>
+          </div>
+        </div>
+
+        <div class="dock-row" id="action-row" hidden>
+          <button class="btn act" data-move="hit" type="button"><u>H</u>it</button>
+          <button class="btn act" data-move="stand" type="button"><u>S</u>tand</button>
+          <button class="btn act" data-move="double" type="button"><u>D</u>ouble</button>
+          <button class="btn act" data-move="split" type="button"><u>P</u> Split</button>
+          <button class="btn act" data-move="surrender" type="button">Su<u>r</u>render</button>
+        </div>
+
+        <div class="dock-row" id="insurance-row" hidden>
+          <span class="ins-q">Dealer shows an Ace — insurance? <em>(2:1; a ~7.5% sucker bet unless you're counting)</em></span>
+          <button class="btn act" id="ins-yes" type="button">Yes</button>
+          <button class="btn ghost" id="ins-no" type="button">No</button>
+        </div>
+
+        <div class="hint" id="hint"></div>
+      </footer>
+
+      <!-- Odds sheet dialog -->
+      <div id="odds-dialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="odds-title" hidden>
+        <div class="dialog-panel">
+          <h2 id="odds-title">Blackjack — true odds</h2>
+          <p class="odds-sub">Terrabyte Standard ruleset · house edge with basic strategy ≈ <strong>0.33%</strong></p>
+          <table class="odds-table">
+            <tbody>
+              <tr><td>Blackjack (natural)</td><td>pays 3:2</td></tr>
+              <tr><td>Insurance</td><td>pays 2:1 · ~7.5% edge (skip it)</td></tr>
+              <tr><td>Dealer</td><td>stands on soft 17 (S17)</td></tr>
+              <tr><td>Shoe</td><td>6 decks · ~75% penetration</td></tr>
+              <tr><td>Double</td><td>any first two · after split (DAS)</td></tr>
+              <tr><td>Split</td><td>to 4 hands · resplit aces · split aces get one card</td></tr>
+              <tr><td>Surrender</td><td>late · returns half your bet</td></tr>
+              <tr><td>Hint toggle</td><td>shows the mathematically optimal play</td></tr>
+            </tbody>
+          </table>
+          <p class="odds-foot">6:5 blackjack would nearly <strong>quadruple</strong> the house edge (~1.7%). This table pays the honest 3:2. No real money — play &amp; learn the odds.</p>
+          <button id="odds-close" class="btn primary" type="button">Got it</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===================== REWARDS (spin) — top-level so it works in lobby AND at a table ===================== -->
+    <div id="rewards-dialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="rewards-title" hidden>
+      <div class="dialog-panel rewards-panel">
+        <h2 id="rewards-title"><span class="ui-icon ttl-icon" data-icon="icon-freemoney"></span>FREE MONEY</h2>
+        <p class="odds-sub">Top up your bankroll — these Bytecoins play at <strong>every</strong> table. Spin, solve a puzzle… or make a deal with the Greedy Byte.</p>
+        <div class="spin-cards">
+          <div class="spin-card">
+            <div class="spin-head"><b>Regular Spin</b><span class="muted">every 30 min · up to 10,000</span></div>
+            <div class="wheel-wrap"><div class="wheel-ptr"></div><div class="wheel" id="wheel-regular"></div></div>
+            <div class="spin-foot">
+              <div class="spin-reveal" id="reveal-regular"></div>
+              <button class="btn primary spin-go" id="spin-regular" data-kind="regular" type="button">Spin</button>
+            </div>
+          </div>
+          <div class="spin-card super">
+            <div class="spin-head"><b>Super Spin</b><span class="muted">every 6 hours · up to 100,000</span></div>
+            <div class="wheel-wrap"><div class="wheel-ptr"></div><div class="wheel" id="wheel-super"></div></div>
+            <div class="spin-foot">
+              <div class="spin-reveal" id="reveal-super"></div>
+              <button class="btn primary spin-go" id="spin-super" data-kind="super" type="button">Spin</button>
+            </div>
+          </div>
+          <div class="sudoku-card spin-card">
+            <div class="spin-head"><b><span class="ui-icon sk-icon" data-icon="icon-sudoku"></span>Sudoku</b><span class="muted">every 1 h · pick a size, solve, get paid</span></div>
+            <div class="spin-reveal" id="reveal-sudoku"></div>
+            <div class="sudoku-launch" id="sudoku-launch">
+              <div class="sudoku-levels" id="sudoku-levels"></div>
+              <button class="btn primary" id="sudoku-play" type="button">Play</button>
+            </div>
+            <div id="sudoku-grid" class="sudoku-grid" hidden></div>
+            <div id="sudoku-actions" class="sudoku-actions" hidden>
+              <span id="sudoku-msg" class="sudoku-msg"></span>
+              <button class="btn ghost" id="sudoku-cancel" type="button">Cancel</button>
+              <button class="btn primary" id="sudoku-claim" type="button">Claim</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4th tier: the Greedy Byte loan shark — borrow at your peril (5%/day) -->
+        <div class="lender-tier" id="lender-tier">
+          <div class="lt-art"><div class="devil-sprite" id="lender-devil" data-icon="lender-devil"></div></div>
+          <div class="lt-controls">
+            <div class="lt-head">
+              <b>The Greedy Byte</b>
+              <span class="muted">borrow all you dare — but it's <strong>+1% every 5 min</strong>, and the whole casino sees your tab</span>
+            </div>
+            <div class="lender-you">
+              <div class="ly-stat owe"><span>You owe</span><b id="lender-loan">0</b></div>
+              <div class="ly-stat"><span>Borrowed all-time</span><b id="lender-borrowed">0</b></div>
+            </div>
+            <div class="lender-clock" id="lender-clock">
+              <div class="lc-cell due"><span>Pay off in</span><b id="lender-due">—</b></div>
+              <div class="lc-cell tick"><span>Next charge</span><b id="lender-nexttick"></b></div>
+            </div>
+            <div class="lender-status" id="lender-status"></div>
+            <div class="lender-actions">
+              <button class="btn lender-borrow-btn" id="lender-borrow" type="button">Borrow 10,000</button>
+              <div class="lender-repay">
+                <input id="lender-repay-amt" type="number" min="1" step="1" inputmode="numeric" placeholder="amount" aria-label="Repay amount" />
+                <button class="btn ghost" id="lender-repay-btn" type="button">Repay</button>
+                <button class="btn ghost" id="lender-repay-all" type="button">Pay it all</button>
+              </div>
+            </div>
+          </div>
+          <div class="lt-board">
+            <h3 class="lender-board-title"><span class="ui-icon hall-icon" data-icon="icon-hall"></span>Hall of Debt <span id="lender-total" class="muted"></span></h3>
+            <div id="lender-board" class="lender-board" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <button id="rewards-close" class="btn ghost" type="button">Close</button>
+      </div>
+    </div>
+
+    <!-- ===================== CREATE TABLE ===================== -->
+    <div id="create-dialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="ct-title" hidden>
+      <div class="dialog-panel">
+        <h2 id="ct-title">Create a table</h2>
+        <p class="odds-sub">Pick a game and your stakes — you'll sit down at the head of the table and others can join.</p>
+        <div class="ct-games">
+          <button class="ct-game sel" data-game="blackjack" type="button"><span class="gicon" data-game="blackjack">🂡</span> Blackjack</button>
+          <button class="ct-game" data-game="uno" type="button"><span class="gicon" data-game="uno">🃏</span> Uno</button>
+          <button class="ct-game" data-game="craps" type="button"><span class="gicon" data-game="craps">🎲</span> Craps</button>
+          <button class="ct-game" data-game="chess" type="button"><span class="gicon" data-game="chess"></span> Chess</button>
+          <button class="ct-game" data-game="billiards" type="button"><span class="gicon" data-game="billiards"></span> Billiards</button>
+        </div>
+        <div class="ct-dealers" id="ct-dealers" hidden>
+          <span class="ct-dealer-label">Your dealer</span>
+          <div class="ct-dealer-strip" id="ct-dealer-strip"></div>
+        </div>
+        <label class="ct-row"><span id="ct-stake-label">Min bet</span>
+          <input id="ct-stake" type="number" min="1" step="1" value="25" inputmode="numeric" /></label>
+        <label class="ct-row"><span>Name <em>(optional)</em></span>
+          <input id="ct-name" type="text" maxlength="20" placeholder="My Table" /></label>
+        <div class="ct-actions">
+          <button id="ct-cancel" class="btn ghost" type="button">Cancel</button>
+          <button id="ct-create" class="btn primary" type="button">Create + sit down</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== GAME MENU (M) — this game's own settings; Esc stays the Wii/arcade overlay ===================== -->
+    <div id="game-menu" class="dialog" role="dialog" aria-modal="true" aria-labelledby="menu-title" hidden>
+      <div class="dialog-panel menu-panel">
+        <h2 id="menu-title">Menu</h2>
+        <div class="menu-rows">
+          <button class="menu-row table-only bj-only" id="m-hint" type="button">Basic-strategy hint <span class="menu-state" id="m-hint-state">Off</span></button>
+          <button class="menu-row" id="m-sound" type="button">Sound <span class="menu-state" id="m-sound-state">On</span></button>
+          <button class="menu-row table-only bj-only" id="m-odds" type="button">Odds sheet <span class="menu-arrow">›</span></button>
+          <button class="menu-row" id="m-rewards" type="button">Free money · spins, sudoku, loans <span class="menu-arrow">›</span></button>
+          <button class="menu-row table-only" id="m-lobby" type="button">‹ Back to lobby</button>
+        </div>
+        <p class="menu-foot">Press <b>M</b> for this menu · <b>Esc</b> for the Wii menu</p>
+        <button id="menu-close" class="btn primary" type="button">Resume</button>
+      </div>
+    </div>
+
+    <!-- Terrabyte Arcade HOME overlay (served per-subdomain by the hub; 404s harmlessly in local dev). -->
+    <script src="/__arcade/home.js" defer></script>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

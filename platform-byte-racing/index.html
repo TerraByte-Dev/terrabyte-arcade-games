@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#05060d" />
+    <title>Platform Byte Racing</title>
+    <link rel="icon" href="data:," />
+    <style>
+      /* Self-hosted "Oswald" — a condensed display face for the Neo-Tokyo hub
+         headings/tabs/labels (data + numbers stay monospace). No CDN → works
+         offline; Vite copies public/fonts/* to dist/fonts/. */
+      @font-face { font-family: "Oswald"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/oswald-500.woff2") format("woff2"); }
+      @font-face { font-family: "Oswald"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/oswald-700.woff2") format("woff2"); }
+    </style>
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="game" aria-label="Platform Byte Racing — movement sandbox"></canvas>
+      <div id="hud"></div>
+    </main>
+
+    <!-- Terrabyte Arcade HOME overlay (hub-served; 404s harmlessly in dev). Pattern A. -->
+    <script src="/__arcade/home.js" defer></script>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

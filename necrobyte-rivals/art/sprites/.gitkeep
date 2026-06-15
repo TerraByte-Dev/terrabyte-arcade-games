@@ -1,0 +1,3 @@
+# Forged sprites land here (see ../SPRITE-SPEC.md). Served at /sprites/<file>.
+# The game renders geometric placeholders until a matching PNG exists, so an
+# empty sprites/ is expected. Drop in tower-mage.png etc. and it appears on reload.

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Necrobyte Rivals</title>
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="game" aria-label="Necrobyte Rivals — head-to-head tower defense"></canvas>
+    </main>
+
+    <!-- Terrabyte Arcade HOME overlay (hub-served; 404s harmlessly in dev). Pattern A:
+         the arcade owns Esc → opens the Wii HOME menu (and fires arcade:home-open, which
+         pauses the match). The game's own MENU is on M (Esc is reserved for the hub). -->
+    <script src="/__arcade/home.js" defer></script>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

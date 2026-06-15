@@ -1,0 +1,4 @@
+node_modules/
+# transient debug/probe scripts (build/review subagents scratch here)
+_probe*.mjs
+*.tmp

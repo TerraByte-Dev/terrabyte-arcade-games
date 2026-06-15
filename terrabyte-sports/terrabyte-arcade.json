@@ -1,0 +1,11 @@
+{
+  "id": "terrabyte-sports",
+  "title": "Terrabyte Sports",
+  "subdomain": "terrabyte-sports",
+  "thumbnail": "/assets/games/terrabyte-sports.svg",
+  "players": "1-2",
+  "tags": ["sports", "multiplayer", "arcade"],
+  "accent": "#E8A24C",
+  "memLimitMb": 256,
+  "source": "https://github.com/TerraByte-Dev/terrabyte-arcade-games/tree/main/terrabyte-sports"
+}

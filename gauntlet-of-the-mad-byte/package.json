@@ -1,0 +1,27 @@
+{
+  "name": "gauntlet-of-the-mad-byte",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "preview": "vite preview --host 127.0.0.1",
+    "build:client": "tsc && vite build",
+    "build:server": "tsc -p tsconfig.server.json && node -e \"require('fs').writeFileSync('dist-server/package.json', JSON.stringify({type:'commonjs'}))\"",
+    "build": "npm run build:client && npm run build:server",
+    "start": "node dist-server/server/index.js",
+    "check:determinism": "npm run build:server && node scripts/determinism-check.mjs",
+    "check:golden": "npm run build:server && node scripts/golden-replay.mjs",
+    "check:sim": "node scripts/smoke-combat.mjs && node scripts/smoke-conditions.mjs && node scripts/smoke-weapons.mjs && node scripts/smoke-enchant.mjs && node scripts/smoke-mystery.mjs && node scripts/smoke-merchant.mjs && node scripts/smoke-maze.mjs && node scripts/smoke-roster.mjs && node scripts/smoke-boss.mjs && node scripts/smoke-hazard.mjs && node scripts/smoke-dungeon-map.mjs && node scripts/smoke-dungeon.mjs && node scripts/smoke-hub.mjs && node scripts/smoke-logbook.mjs && node scripts/smoke-vault.mjs && node scripts/smoke-account.mjs && node scripts/smoke-stats.mjs && node scripts/smoke-classes.mjs && node scripts/smoke-items.mjs && node scripts/smoke-move.mjs && node scripts/smoke-social.mjs && node scripts/smoke-trade.mjs",
+    "check": "npm run check:determinism && node scripts/golden-replay.mjs && npm run check:sim"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/ws": "^8.5.13",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.0"
+  }
+}

@@ -1,0 +1,63 @@
+/* Terrabyte Sports — page shell. The game itself renders in a Phaser canvas;
+   this only frames the canvas and sets the warm "Sunday rec center" backdrop. */
+
+:root {
+  /* Sunday-Plastic palette (warm daytime; never pure black). */
+  --sky-top: #8fd4f0;
+  --sky-bottom: #bfe9ff;
+  --ink: #283645;
+  --rounded-stack: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  /* Ambient "stadium at dusk" backdrop so the letterbox/dead space around the
+     canvas reads intentional (was a bright-blue blank). A soft blurred field
+     (the menu-bg art) under a dark scrim; falls back to the dark colour. */
+  background-color: #14202b;
+  background-image: linear-gradient(rgba(18, 30, 42, 0.78), rgba(11, 19, 27, 0.88)), url("/sprites/menu-bg.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: var(--ink);
+  font-family: var(--rounded-stack);
+  overflow: hidden;
+  /* No text selection / drag — the mouse is a bat, not a cursor. */
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+#app,
+#game-shell {
+  width: 100%;
+  height: 100%;
+}
+
+#game-shell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#game-root {
+  width: 100%;
+  height: 100%;
+}
+
+/* Phaser's injected canvas should fill and stay crisp. */
+#game-root canvas {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  max-height: 100%;
+  /* Soft rounded frame to match the toy aesthetic. */
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(40, 54, 69, 0.28);
+}

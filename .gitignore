@@ -1,0 +1,12 @@
+# Dependencies / build output (each game also has its own .gitignore)
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+dist-server/
+**/dist-server/
+
+# Logs / OS cruft
+*.log
+.DS_Store
+Thumbs.db

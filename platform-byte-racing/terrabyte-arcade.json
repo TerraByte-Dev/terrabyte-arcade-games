@@ -1,0 +1,11 @@
+{
+  "id": "platform-byte-racing",
+  "title": "Platform Byte Racing",
+  "subdomain": "platform-byte-racing",
+  "thumbnail": "/assets/games/platform-byte-racing.svg",
+  "players": "1-4",
+  "tags": ["racing", "platformer", "multiplayer", "level-editor"],
+  "accent": "#1fe0ff",
+  "memLimitMb": 256,
+  "source": "https://github.com/TerraByte-Dev/terrabyte-arcade-games/tree/main/platform-byte-racing"
+}

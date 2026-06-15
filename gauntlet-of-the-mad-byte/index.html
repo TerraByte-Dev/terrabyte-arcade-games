@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Gauntlet of the Mad Byte</title>
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="game" aria-label="Gauntlet of the Mad Byte"></canvas>
+      <div id="topbar">
+        <span id="title-chip">GAUNTLET OF THE MAD BYTE</span>
+        <span id="status-line">connecting…</span>
+      </div>
+      <div id="hint"></div>
+    </main>
+
+    <!-- Terrabyte Arcade HOME overlay (hub-served; 404s harmlessly in dev). Pattern A. -->
+    <script src="/__arcade/home.js" defer></script>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

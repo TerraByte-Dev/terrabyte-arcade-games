@@ -1,0 +1,2 @@
+# Vite publicDir — static assets copied verbatim to the dist root at build time.
+# (favicon, future sprite drop-ins). Kept empty for now so the dir exists.

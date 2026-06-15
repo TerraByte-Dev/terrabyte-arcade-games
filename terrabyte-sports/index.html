@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Terrabyte Sports</title>
+    <style>
+      /* Self-hosted "Oswald" — a condensed athletic display face for the sporty UI
+         (woff2 in public/fonts, copied to dist/ by Vite; works offline, no CDN). */
+      @font-face { font-family: "Oswald"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/oswald-400.woff2") format("woff2"); }
+      @font-face { font-family: "Oswald"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/oswald-500.woff2") format("woff2"); }
+      @font-face { font-family: "Oswald"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/oswald-700.woff2") format("woff2"); }
+      html, body { margin: 0; background: #14202b; }
+    </style>
+  </head>
+  <body>
+    <main id="app">
+      <section id="game-shell" aria-label="Terrabyte Sports">
+        <!-- Phaser mounts its canvas here. All gameplay UI is drawn in-canvas. -->
+        <div id="game-root"></div>
+        <noscript>Terrabyte Sports needs JavaScript enabled.</noscript>
+      </section>
+    </main>
+
+    <!-- Terrabyte Arcade HOME overlay (served per-subdomain by the hub; 404s harmlessly in local dev). -->
+    <!-- Pattern A: the overlay owns Esc and the floating house button. The game does NOT bind Esc. -->
+    <script src="/__arcade/home.js" defer></script>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

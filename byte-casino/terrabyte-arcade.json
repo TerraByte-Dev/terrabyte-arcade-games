@@ -1,0 +1,11 @@
+{
+  "id": "byte-casino",
+  "title": "Byte Casino",
+  "subdomain": "byte-casino",
+  "thumbnail": "/assets/games/byte-casino.svg",
+  "players": "1-7",
+  "tags": ["multiplayer", "cards", "casino", "tabletop", "strategy"],
+  "accent": "#e7c66b",
+  "memLimitMb": 256,
+  "source": "https://github.com/TerraByte-Dev/terrabyte-arcade-games/tree/main/byte-casino"
+}

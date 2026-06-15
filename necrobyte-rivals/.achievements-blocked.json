@@ -1,0 +1,3 @@
+{
+  "necro-1000-lives": "Lives start at 200 (START_LIVES) and the engine hard-caps every life gain at Math.min(START_LIVES, ...) (engine.ts:472), so a side's lives can never exceed 200 — 1000 lives is an unreachable state. Needs a sim change (raise the cap / a separate over-cap life pool) before it can be wired."
+}

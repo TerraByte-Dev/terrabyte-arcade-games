@@ -1,0 +1,11 @@
+{
+  "id": "gauntlet-of-the-mad-byte",
+  "title": "Gauntlet of the Mad Byte",
+  "subdomain": "gauntlet-of-the-mad-byte",
+  "thumbnail": "/assets/games/gauntlet-of-the-mad-byte.svg",
+  "players": "1-4",
+  "tags": ["multiplayer", "action", "roguelike", "bullet-hell"],
+  "accent": "#b066ff",
+  "memLimitMb": 256,
+  "source": "https://github.com/TerraByte-Dev/terrabyte-arcade-games/tree/main/gauntlet-of-the-mad-byte"
+}

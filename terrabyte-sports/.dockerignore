@@ -1,0 +1,16 @@
+node_modules
+dist
+dist-server
+.git
+.gitignore
+*.log
+npm-debug.log*
+tests
+test-results
+playwright-report
+playwright.config.ts
+HANDOFF.md
+README.md
+/playtest-*.png
+art/_gen
+.vscode

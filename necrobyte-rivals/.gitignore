@@ -1,0 +1,17 @@
+node_modules/
+dist/
+dist-server/
+.env
+.env.*
+*.local
+*.log
+.DS_Store
+Thumbs.db
+
+# map pipeline artifacts (debug overlays, green-baked backups, GPT terrain plates, guide refs)
+scripts/_trace_debug/
+scripts/_green_backup/
+scripts/__pycache__/
+scripts/_gpt_maps/
+scripts/_path_ref/
+scripts/_paths.json

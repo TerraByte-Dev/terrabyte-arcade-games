@@ -1,0 +1,11 @@
+{
+  "id": "necrobyte-rivals",
+  "title": "Necrobyte Rivals",
+  "subdomain": "necrobyte-rivals",
+  "thumbnail": "/assets/games/necrobyte-rivals.svg",
+  "players": "2-4",
+  "tags": ["multiplayer", "tower-defense", "strategy", "pvp"],
+  "accent": "#7048e8",
+  "memLimitMb": 256,
+  "source": "https://github.com/TerraByte-Dev/terrabyte-arcade-games/tree/main/necrobyte-rivals"
+}

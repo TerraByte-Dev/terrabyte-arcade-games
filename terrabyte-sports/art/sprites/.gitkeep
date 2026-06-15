@@ -1,0 +1,6 @@
+# Codex sprite forge output dir.
+#
+# Generated PNGs land here by filename (see ../SPRITE-SPEC.md). The vite plugin
+# serves this folder at /sprites/* in dev and copies it to dist/sprites/ on
+# build, so a dropped-in PNG appears with no code change. This .gitkeep keeps
+# the empty dir in git; real sprites are committed alongside it as they land.

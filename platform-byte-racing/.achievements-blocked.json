@@ -1,0 +1,3 @@
+{
+  "platform-leaderboard-record": "No leaderboard system exists. PBs are client-only localStorage (src/ghost.ts savePB), and the only multiplayer ranking is per-room race standings within one live match (shared/protocol.ts ResultsMsg/standings, server/room.ts) — neither is a persisted, cross-player leaderboard. ghost.ts:11 explicitly marks shared leaderboards as a future STEP 5 (arcade-api durable store). Needs that backend + a 'you set the record' signal surfaced to the client before this can fire."
+}

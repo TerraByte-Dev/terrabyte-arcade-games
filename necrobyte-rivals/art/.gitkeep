@@ -1,0 +1,2 @@
+# vite publicDir. Drop tower/creep art here later; the game renders geometric
+# tokens (src/render/shapes.ts) until then, so an empty art/ is expected.

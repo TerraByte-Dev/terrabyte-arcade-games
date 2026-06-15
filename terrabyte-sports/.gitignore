@@ -1,0 +1,14 @@
+node_modules/
+dist/
+dist-server/
+test-results/
+playwright-report/
+.playwright/
+*.local
+*.log
+
+# AI art forge raws (27 MB of 1024-1536px gpt-image-2 output) — the SHIPPED art is
+# the processed PNGs in art/sprites/. Keep the pipeline + prompt record, drop the raws.
+art/_gen/*
+!art/_gen/process.py
+!art/_gen/PROMPTS.md
