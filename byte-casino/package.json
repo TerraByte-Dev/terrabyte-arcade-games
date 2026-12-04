@@ -10,6 +10,6 @@
     "verify": "node scripts/verify-slice.mjs"
   },
   "dependencies": {
-    "ws": "^8.18.0"
+    "ws": "^8.23.1"
   }
 }
