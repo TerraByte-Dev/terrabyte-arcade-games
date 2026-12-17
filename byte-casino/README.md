@@ -3,10 +3,12 @@
 A cozy tabletop/casino collection for the **Terrabyte Arcade**, built around
 **true casino odds** so it doubles as a free, no-real-money strategy table for
 the friend group.
-**Slice 1 (this folder): Blackjack** — multi-seat, server-authoritative, with a
+**Slice 1: Blackjack** — multi-seat, server-authoritative, with a
 persistent CYCLES bankroll. It also proves the generic **Table Engine** seam
 (lobby → seats → turn/phase machine → provably-fair shoe → reconnect →
-bankroll) that Craps / Uno / Chess plug into next.
+bankroll). Craps, Uno, Chess and Billiards tables now plug into that seam
+(`lib/*-table.js`), with a Sudoku side game under **Free money**. The rest of
+this README covers Blackjack.
 
 ## Play
 

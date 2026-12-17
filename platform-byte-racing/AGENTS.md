@@ -20,7 +20,7 @@ backed by a **determinism + golden-replay** test harness (`npm run check`).
 - **One container, port 3000, bound `0.0.0.0`** (see the [`Dockerfile`](./Dockerfile)).
   No published host ports; **in-memory state only** (no DB, no disk saves).
 - **WebSockets** connect to `` `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws` `` —
-  never a hardcoded host/IP. See [`src/net/`](./src/net/).
+  never a hardcoded host/IP. See [`src/net.ts`](./src/net.ts).
 - **Wii HOME overlay** — `index.html` loads `<script src="/__arcade/home.js" defer></script>`.
   It 404s in local dev (the game boots fine without it; every `window.__arcadeHome?.…`
   call is guarded with `?.`). The game **pauses** on the `arcade:home-open` window event
