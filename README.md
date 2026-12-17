@@ -21,7 +21,7 @@ live server, deploy step, or secret in here.
 | [**necrobyte-rivals**](./necrobyte-rivals) | 1v1 head-to-head tower defense (Bloons TD Battles mold) — defend your lane, spend the same wallet to raid your rival's | 2–4 | TS Vite client + authoritative Node WS server; pure headless sim |
 | [**terrabyte-sports**](./terrabyte-sports) | Wii-Sports-style baseball (+tennis) — the mouse is your bat; pitcher-vs-batter duel, online or vs CPU | 1–2 | Phaser 3 + Node WS, fully synthesized audio, session layer |
 | [**platform-byte-racing**](./platform-byte-racing) | Platform Racing 2-style charged-jump foot-racing on community tracks, with a level editor | 1–4 | `node-ws`; pure movement sim + determinism / golden-replay harness |
-| [**byte-casino**](./byte-casino) | Casino/tabletop collection on *true odds* (Blackjack + a generic Table Engine) | 1–7 | Single Node server (`server.js`) serving client + WebSocket |
+| [**byte-casino**](./byte-casino) | Casino/tabletop collection on *true odds* — Blackjack, Craps, Uno, Chess and Billiards tables on one generic Table Engine, plus a Sudoku side game | 1–7 | Single Node server (`server.js`) serving client + WebSocket |
 | [**gauntlet-of-the-mad-byte**](./gauntlet-of-the-mad-byte) | Realm of the Mad God-style co-op free-roam danmaku roguelike — Nexus → Realm → dungeons, perma-death, persistent Vault | 1–8 | `node-ws`; headless sim + determinism + a large smoke-test suite |
 
 ## Run any of them locally
